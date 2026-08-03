@@ -1,0 +1,956 @@
+{
+	"info": {
+		"_postman_id": "4bfb6fd3-4a2b-4fc1-8004-dc9822896848",
+		"name": "ProductsModule",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50104121"
+	},
+	"item": [
+		{
+			"name": "GetAllProducts",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Parse response\r",
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"// Verify Status Code\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Verify response time\r",
+							"pm.test(\"Response time is less than 2000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"\r",
+							"// Verify response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"// Verify response is an array\r",
+							"pm.test(\"Response is an array\", function () {\r",
+							"    pm.expect(jsonData).to.be.an(\"array\");\r",
+							"});\r",
+							"\r",
+							"// Verify array is not empty\r",
+							"pm.test(\"Response array is not empty\", function () {\r",
+							"    pm.expect(jsonData.length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// Verify expected number of products\r",
+							"pm.test(\"There are 20 products\", function () {\r",
+							"    pm.expect(jsonData.length).to.eql(20);\r",
+							"});\r",
+							"\r",
+							"// Validate required fields\r",
+							"pm.test(\"Each product contains required fields\", function () {\r",
+							"    jsonData.forEach(product => {\r",
+							"        pm.expect(product).to.have.property(\"id\");\r",
+							"        pm.expect(product).to.have.property(\"title\");\r",
+							"        pm.expect(product).to.have.property(\"price\");\r",
+							"        pm.expect(product).to.have.property(\"description\");\r",
+							"        pm.expect(product).to.have.property(\"category\");\r",
+							"        pm.expect(product).to.have.property(\"image\");\r",
+							"        pm.expect(product).to.have.property(\"rating\");\r",
+							"\r",
+							"        pm.expect(product.rating).to.have.property(\"rate\");\r",
+							"        pm.expect(product.rating).to.have.property(\"count\");\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}products",
+					"host": [
+						"{{base_url}}products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSingleProduct",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Parse response\r",
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"// Verify Status Code\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Verify response time\r",
+							"pm.test(\"Response time is less than 2000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"\r",
+							"// Verify response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"// Response is an object\r",
+							"pm.test(\"Response is a non-empty object\", function () {\r",
+							"    pm.expect(jsonData).to.be.an(\"object\");\r",
+							"    pm.expect(Object.keys(jsonData).length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// Verify returned product ID\r",
+							"pm.test(\"Returned product matches requested ID\", function () {\r",
+							"    pm.expect(jsonData.id).to.eql(Number(pm.globals.get(\"Dafault_id\")));\r",
+							"});\r",
+							"\r",
+							"// Validate required fields\r",
+							"pm.test(\"Product contains all required fields\", function () {\r",
+							"    pm.expect(jsonData).to.have.property(\"id\");\r",
+							"    pm.expect(jsonData).to.have.property(\"title\");\r",
+							"    pm.expect(jsonData).to.have.property(\"price\");\r",
+							"    pm.expect(jsonData).to.have.property(\"description\");\r",
+							"    pm.expect(jsonData).to.have.property(\"category\");\r",
+							"    pm.expect(jsonData).to.have.property(\"image\");\r",
+							"    pm.expect(jsonData).to.have.property(\"rating\");\r",
+							"\r",
+							"    pm.expect(jsonData.rating).to.have.property(\"rate\");\r",
+							"    pm.expect(jsonData.rating).to.have.property(\"count\");\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}products/{{Dafault_id}}",
+					"host": [
+						"{{base_url}}products"
+					],
+					"path": [
+						"{{Dafault_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetLimitedProducts",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status Code\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"// Parse response\r",
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"// Response is an array\r",
+							"pm.test(\"Response is an array\", function () {\r",
+							"    pm.expect(jsonData).to.be.an(\"array\");\r",
+							"});\r",
+							"\r",
+							"// Response is not empty\r",
+							"pm.test(\"Response is not empty\", function () {\r",
+							"    pm.expect(jsonData.length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// Read the collection variable\r",
+							"const limit = Number(pm.collectionVariables.get(\"limit\"));\r",
+							"\r",
+							"// Validate number of products\r",
+							"pm.test(\"Returned product count matches limit\", function () {\r",
+							"    pm.expect(jsonData.length).to.eql(limit);\r",
+							"});\r",
+							"\r",
+							"// Validate required fields\r",
+							"pm.test(\"Each product contains required fields\", function () {\r",
+							"    jsonData.forEach(product => {\r",
+							"        pm.expect(product).to.have.property(\"id\");\r",
+							"        pm.expect(product).to.have.property(\"title\");\r",
+							"        pm.expect(product).to.have.property(\"price\");\r",
+							"        pm.expect(product).to.have.property(\"description\");\r",
+							"        pm.expect(product).to.have.property(\"category\");\r",
+							"        pm.expect(product).to.have.property(\"image\");\r",
+							"        pm.expect(product).to.have.property(\"rating\");\r",
+							"\r",
+							"        pm.expect(product.rating).to.have.property(\"rate\");\r",
+							"        pm.expect(product.rating).to.have.property(\"count\");\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}products?limit={{limit}}",
+					"host": [
+						"{{base_url}}products"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "{{limit}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSortedProdects",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status Code\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"// Response is an array\r",
+							"pm.test(\"Response is a non-empty array\", function () {\r",
+							"    pm.expect(jsonData).to.be.an(\"array\");\r",
+							"    pm.expect(jsonData.length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// Read sort value\r",
+							"const sort = pm.collectionVariables.get(\"sort\");\r",
+							"\r",
+							"// Validate sorting\r",
+							"pm.test(\"Products are sorted correctly\", function () {\r",
+							"\r",
+							"    for (let i = 0; i < jsonData.length - 1; i++) {\r",
+							"\r",
+							"        if (sort === \"asc\") {\r",
+							"            pm.expect(jsonData[i].id).to.be.below(jsonData[i + 1].id);\r",
+							"        }\r",
+							"\r",
+							"        if (sort === \"desc\") {\r",
+							"            pm.expect(jsonData[i].id).to.be.above(jsonData[i + 1].id);\r",
+							"        }\r",
+							"\r",
+							"    }\r",
+							"\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}products?sort={{sort}}\n",
+					"host": [
+						"{{base_url}}products"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "{{sort}}\n"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Limit&Sort products",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status Code\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"// Response is an array\r",
+							"pm.test(\"Response is a non-empty array\", function () {\r",
+							"    pm.expect(jsonData).to.be.an(\"array\");\r",
+							"    pm.expect(jsonData.length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// Read sort value\r",
+							"const sort = pm.collectionVariables.get(\"sort\");\r",
+							"\r",
+							"// Validate sorting\r",
+							"pm.test(\"Products are sorted correctly\", function () {\r",
+							"\r",
+							"    for (let i = 0; i < jsonData.length - 1; i++) {\r",
+							"\r",
+							"        if (sort === \"asc\") {\r",
+							"            pm.expect(jsonData[i].id).to.be.below(jsonData[i + 1].id);\r",
+							"        }\r",
+							"\r",
+							"        if (sort === \"desc\") {\r",
+							"            pm.expect(jsonData[i].id).to.be.above(jsonData[i + 1].id);\r",
+							"        }\r",
+							"\r",
+							"    }\r",
+							"\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}products?limit={{limit}}&sort={{sort}}\n",
+					"host": [
+						"{{base_url}}products"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "{{limit}}"
+						},
+						{
+							"key": "sort",
+							"value": "{{sort}}\n"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Categories",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status Code Validation\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Response Time Validation\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"// Response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"// Response is a non-empty array\r",
+							"pm.test(\"Response is a non-empty array\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.be.an(\"array\");\r",
+							"    pm.expect(jsonData.length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// Validate array length\r",
+							"pm.test(\"Array contains 4 categories\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.length).to.eql(4);\r",
+							"});\r",
+							"\r",
+							"// Validate expected categories\r",
+							"pm.test(\"Validate category names\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"\r",
+							"    const expectedCategories = [\r",
+							"        \"electronics\",\r",
+							"        \"jewelery\",\r",
+							"        \"men's clothing\",\r",
+							"        \"women's clothing\"\r",
+							"    ];\r",
+							"\r",
+							"    pm.expect(jsonData).to.have.members(expectedCategories);\r",
+							"});\r",
+							"\r",
+							"// Validate all items are strings\r",
+							"pm.test(\"All categories are strings\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"\r",
+							"    jsonData.forEach(category => {\r",
+							"        pm.expect(category).to.be.a(\"string\");\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}products/categories",
+					"host": [
+						"{{base_url}}products"
+					],
+					"path": [
+						"categories"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetByCategory",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status Code Validation\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Response Time Validation\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"// Response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"// Response is a non-empty array\r",
+							"pm.test(\"Response is a non-empty array\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.be.an(\"array\");\r",
+							"    pm.expect(jsonData.length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// Validate every product belongs to the requested category\r",
+							"pm.test(\"All products belong to the specified category\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    const expectedCategory = pm.globals.get(\"category\");\r",
+							"\r",
+							"    jsonData.forEach(product => {\r",
+							"        pm.expect(product.category).to.eql(expectedCategory);\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// Validate required fields\r",
+							"pm.test(\"Each product has required fields\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"\r",
+							"    jsonData.forEach(product => {\r",
+							"        pm.expect(product).to.have.property(\"id\");\r",
+							"        pm.expect(product).to.have.property(\"title\");\r",
+							"        pm.expect(product).to.have.property(\"price\");\r",
+							"        pm.expect(product).to.have.property(\"description\");\r",
+							"        pm.expect(product).to.have.property(\"category\");\r",
+							"        pm.expect(product).to.have.property(\"image\");\r",
+							"        pm.expect(product).to.have.property(\"rating\");\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}products/category/{{category}}",
+					"host": [
+						"{{base_url}}products"
+					],
+					"path": [
+						"category",
+						"{{category}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AddProduct",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Accept 200 or 201 because FakeStoreAPI may return 200\r",
+							"pm.test(\"Status code is 200 or 201\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+							"});\r",
+							"\r",
+							"// Response time\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"// Response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"// Response is a non-empty object\r",
+							"pm.test(\"Response is a non-empty object\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"\r",
+							"    pm.expect(jsonData).to.be.an(\"object\");\r",
+							"    pm.expect(Object.keys(jsonData).length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// Validate response data\r",
+							"pm.test(\"Returned product matches request\", function () {\r",
+							"\r",
+							"    const jsonData = pm.response.json();\r",
+							"\r",
+							"    pm.expect(jsonData.title).to.eql(pm.globals.get(\"title\"));\r",
+							"    pm.expect(Number(jsonData.price)).to.eql(Number(pm.globals.get(\"price\")));\r",
+							"    pm.expect(jsonData.description).to.eql(pm.globals.get(\"description\"));\r",
+							"    pm.expect(jsonData.image).to.eql(pm.globals.get(\"image\"));\r",
+							"    pm.expect(jsonData.category).to.eql(pm.globals.get(\"category\"));\r",
+							"});\r",
+							"\r",
+							"// Validate ID exists\r",
+							"pm.test(\"Product ID exists\", function () {\r",
+							"\r",
+							"    const jsonData = pm.response.json();\r",
+							"\r",
+							"    pm.expect(jsonData).to.have.property(\"id\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"{{title}}\",\r\n    \"price\": \"{{price}}\",\r\n    \"description\": \"{{description}}\",\r\n    \"image\": \"{{image}}\",\r\n    \"category\": \"{{category}}\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/products",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateProduct",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status Code\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Response Time\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"// Response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"// Response is a non-empty object\r",
+							"pm.test(\"Response is a non-empty object\", function () {\r",
+							"    pm.expect(jsonData).to.be.an(\"object\");\r",
+							"    pm.expect(Object.keys(jsonData).length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// Validate ID\r",
+							"pm.test(\"Returned ID matches request\", function () {\r",
+							"    pm.expect(Number(jsonData.id)).to.eql(Number(pm.globals.get(\"Dafault_id\")));\r",
+							"});\r",
+							"\r",
+							"// Validate updated data\r",
+							"pm.test(\"Returned product matches updated data\", function () {\r",
+							"    pm.expect(jsonData.title).to.eql(pm.globals.get(\"title\"));\r",
+							"    pm.expect(Number(jsonData.price)).to.eql(Number(pm.globals.get(\"price\")));\r",
+							"    pm.expect(jsonData.description).to.eql(pm.globals.get(\"description\"));\r",
+							"    pm.expect(jsonData.image).to.eql(pm.globals.get(\"image\"));\r",
+							"    pm.expect(jsonData.category).to.eql(pm.globals.get(\"category\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"{{title}}\",\r\n    \"price\": {{price}},\r\n    \"description\": \"{{description}}\",\r\n    \"image\": \"{{image}}\",\r\n    \"category\": \"{{category}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}products/{{Dafault_id}}",
+					"host": [
+						"{{base_url}}products"
+					],
+					"path": [
+						"{{Dafault_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status Code Validation\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// Response Time Validation\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// Response JSON Validation\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"\r",
+							"// Response Object Validation\r",
+							"pm.test(\"Response is a non-empty object\", function () {\r",
+							"    pm.expect(jsonData).to.be.an(\"object\");\r",
+							"    pm.expect(Object.keys(jsonData).length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// Validate ID\r",
+							"pm.test(\"Returned ID matches request\", function () {\r",
+							"    pm.expect(Number(jsonData.id))\r",
+							"        .to.eql(Number(pm.globals.get(\"Dafault_id\")));\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// Validate updated fields\r",
+							"pm.test(\"Returned product matches updated data\", function () {\r",
+							"\r",
+							"    pm.expect(jsonData.title)\r",
+							"        .to.eql(pm.globals.get(\"title\"));\r",
+							"\r",
+							"    pm.expect(jsonData.description)\r",
+							"        .to.eql(pm.globals.get(\"description\"));\r",
+							"\r",
+							"    pm.expect(jsonData.image)\r",
+							"        .to.eql(pm.globals.get(\"image\"));\r",
+							"\r",
+							"    pm.expect(jsonData.category)\r",
+							"        .to.eql(pm.globals.get(\"category\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"{{title}}\",\r\n    \"description\": \"{{description}}\",\r\n    \"image\": \"{{image}}\",\r\n    \"category\": \"{{category}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}products/{{Dafault_id}}",
+					"host": [
+						"{{base_url}}products"
+					],
+					"path": [
+						"{{Dafault_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status Code Validation\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// Response Time Validation\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// Response is JSON\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"\r",
+							"// Response object validation\r",
+							"pm.test(\"Response is a non-empty object\", function () {\r",
+							"    pm.expect(jsonData).to.be.an(\"object\");\r",
+							"    pm.expect(Object.keys(jsonData).length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// Validate deleted product ID\r",
+							"pm.test(\"Deleted product ID matches request ID\", function () {\r",
+							"    pm.expect(Number(jsonData.id))\r",
+							"        .to.eql(Number(pm.globals.get(\"Dafault_id\")));\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// Validate deleted product data\r",
+							"pm.test(\"Returned data matches deleted product\", function () {\r",
+							"\r",
+							"    pm.expect(jsonData).to.have.property(\"title\");\r",
+							"    pm.expect(jsonData).to.have.property(\"price\");\r",
+							"    pm.expect(jsonData).to.have.property(\"description\");\r",
+							"    pm.expect(jsonData).to.have.property(\"category\");\r",
+							"    pm.expect(jsonData).to.have.property(\"image\");\r",
+							"\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}products/{{Dafault_id}}",
+					"host": [
+						"{{base_url}}products"
+					],
+					"path": [
+						"{{Dafault_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "id\n",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "title\n",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "price\n",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "description\n",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "category\n",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "image\n",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "rate\n",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "count\n",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "limit",
+			"value": "5",
+			"type": "string"
+		},
+		{
+			"key": "sort\n",
+			"value": "asc\n",
+			"type": "string"
+		},
+		{
+			"key": "asc\n",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
